@@ -1,0 +1,488 @@
+{
+  "id": "fisi",
+  "kicker": "Eignungstest · Systemintegration",
+  "title": "Fachinformatiker/in",
+  "titleAccent": "für Systemintegration",
+  "intro": "Ein interaktiver Übungstest über fünf Themenbereiche – von Hardware und Netzwerk bis Logik, Betriebssystemen und Beruf. Objektive Aufgaben werden sofort ausgewertet, offene Aufgaben bekommen eine Musterlösung fürs Feedbackgespräch.",
+  "minutes": "~30",
+  "sections": [
+    {
+      "key": "A",
+      "name": "IT-Grundlagen & Hardware",
+      "blurb": "RAM · Binär · Speicher · Bauteile"
+    },
+    {
+      "key": "B",
+      "name": "Netzwerktechnik",
+      "blurb": "OSI · IP · Protokolle · Geräte"
+    },
+    {
+      "key": "C",
+      "name": "Betriebssysteme & Software",
+      "blurb": "OS · Dateisysteme · CLI · Lizenzen"
+    },
+    {
+      "key": "D",
+      "name": "Logik & Mathematik",
+      "blurb": "Boolesche Algebra · Algorithmen"
+    },
+    {
+      "key": "E",
+      "name": "IT-Berufe & Ausbildung",
+      "blurb": "Beruf · Szenario · Sicherheit"
+    }
+  ],
+  "items": [
+    {
+      "teil": "A",
+      "code": "A1",
+      "type": "single",
+      "title": "Aufgabe 1 · Komponenten eines Computers",
+      "q": "Welche der folgenden Aussagen über Computerhardware ist korrekt?",
+      "options": [
+        "Der RAM speichert Daten dauerhaft, auch nach dem Ausschalten.",
+        "Die CPU ist für die dauerhafte Datenspeicherung zuständig.",
+        "Der RAM ist ein flüchtiger Speicher, der seinen Inhalt beim Ausschalten verliert.",
+        "Eine SSD ist langsamer als eine herkömmliche Festplatte (HDD)."
+      ],
+      "correct": 2,
+      "expl": "RAM ist flüchtig – der Inhalt geht ohne Strom verloren. Dauerhafte Speicherung übernehmen SSD/HDD."
+    },
+    {
+      "teil": "A",
+      "code": "A2",
+      "type": "numeric",
+      "title": "Aufgabe 2 · Binärsystem & Zahlendarstellung",
+      "q": "Rechne um. Computer speichern Daten binär (Basis 2, nur 0 und 1).",
+      "inputs": [
+        {
+          "label": "a) Dezimalzahl 9 → 4-Bit-Binärzahl",
+          "accept": [
+            "1001"
+          ],
+          "ph": "z. B. 0110"
+        },
+        {
+          "label": "b) Binärzahl 1101 → Dezimalzahl",
+          "accept": [
+            "13"
+          ],
+          "ph": "Zahl"
+        }
+      ],
+      "expl": "9 = 8+1 = 1001. 1101 = 8+4+0+1 = 13."
+    },
+    {
+      "teil": "A",
+      "code": "A3",
+      "type": "numeric",
+      "title": "Aufgabe 3 · Speichereinheiten & Praxis",
+      "q": "Praxisrechnungen zu Speichergrößen (Hinweis: 1 GB = 1024 MB, 1 TB = 1024 GB).",
+      "inputs": [
+        {
+          "label": "a) 16 GB RAM, je Prozess 512 MB → wie viele Prozesse gleichzeitig?",
+          "accept": [
+            "32"
+          ],
+          "ph": "Anzahl"
+        },
+        {
+          "label": "b) Backup 3,5 GB, Festplatte 2 TB → wie viele Backups passen (abgerundet)?",
+          "accept": [
+            "585"
+          ],
+          "ph": "Anzahl"
+        }
+      ],
+      "expl": "16 GB = 16384 MB; ÷512 = 32 Prozesse. 2 TB = 2048 GB; ÷3,5 ≈ 585,1 → abgerundet 585 Backups."
+    },
+    {
+      "teil": "A",
+      "code": "A4",
+      "type": "match",
+      "title": "Aufgabe 4 · Hardwarekomponenten zuordnen",
+      "q": "Ordne jeder Komponente die passende Beschreibung zu.",
+      "descs": [
+        "Wandelt Wechselstrom in Gleichstrom um und versorgt alle Komponenten.",
+        "Verbindet alle Komponenten und ermöglicht deren Kommunikation.",
+        "Firmware, die beim Start die Hardware initialisiert.",
+        "Verhindert Überhitzung der CPU durch Wärmeableitung.",
+        "Berechnet und rendert Bilder für die Bildschirmausgabe."
+      ],
+      "terms": [
+        {
+          "t": "Mainboard",
+          "c": 2
+        },
+        {
+          "t": "Netzteil (PSU)",
+          "c": 1
+        },
+        {
+          "t": "Grafikkarte (GPU)",
+          "c": 5
+        },
+        {
+          "t": "Kühlkörper / Lüfter",
+          "c": 4
+        },
+        {
+          "t": "BIOS / UEFI",
+          "c": 3
+        }
+      ],
+      "expl": "Netzteil wandelt Strom (1), Mainboard verbindet (2), BIOS/UEFI initialisiert (3), Kühler leitet Wärme ab (4), GPU rendert Bilder (5)."
+    },
+    {
+      "teil": "A",
+      "code": "A5",
+      "type": "single",
+      "title": "Aufgabe 5 · Abkürzung SSD  (Ergänzung)",
+      "q": "Wofür steht die Abkürzung „SSD“?",
+      "options": [
+        "Solid State Drive",
+        "Secure System Disk",
+        "Static Storage Device",
+        "Serial Software Drive"
+      ],
+      "correct": 0,
+      "expl": "SSD = Solid State Drive – ein Speicher ohne bewegliche Teile, dadurch schneller und robuster als eine HDD."
+    },
+    {
+      "teil": "B",
+      "code": "B1",
+      "type": "match",
+      "title": "Aufgabe 6 · OSI-Schichten zuordnen",
+      "q": "Ordne jede Netzwerkschicht der passenden Aufgabe zu.",
+      "descs": [
+        "Stellt Dienste direkt für Anwendungen bereit (z. B. HTTP, SMTP).",
+        "Überträgt Bits als Signale über das physische Medium.",
+        "Sorgt für zuverlässige Datenübertragung zwischen Endgeräten (z. B. TCP).",
+        "Leitet Datenpakete anhand von IP-Adressen weiter (Routing)."
+      ],
+      "terms": [
+        {
+          "t": "Bitübertragungsschicht",
+          "c": 2
+        },
+        {
+          "t": "Vermittlungsschicht",
+          "c": 4
+        },
+        {
+          "t": "Transportschicht",
+          "c": 3
+        },
+        {
+          "t": "Anwendungsschicht",
+          "c": 1
+        }
+      ],
+      "expl": "Bitübertragung = physische Signale (2), Vermittlung = Routing per IP (4), Transport = zuverlässig/TCP (3), Anwendung = Dienste wie HTTP/SMTP (1)."
+    },
+    {
+      "teil": "B",
+      "code": "B2",
+      "type": "single",
+      "title": "Aufgabe 7 · IP-Adressen",
+      "q": "Welche der folgenden IP-Adressen ist eine private IP-Adresse (nicht direkt aus dem Internet erreichbar)?",
+      "options": [
+        "8.8.8.8",
+        "192.168.1.100",
+        "172.217.16.46",
+        "93.184.216.34"
+      ],
+      "correct": 1,
+      "expl": "192.168.x.x gehört zum privaten Adressbereich. 8.8.8.8, 172.217.x.x und 93.184.x.x sind öffentliche Adressen."
+    },
+    {
+      "teil": "B",
+      "code": "B3",
+      "type": "text",
+      "title": "Aufgabe 8 · Privat/öffentlich & DHCP",
+      "q": "Beantworte in eigenen Worten:",
+      "prompt": "b) Was ist der Unterschied zwischen einer privaten und einer öffentlichen IP-Adresse? (1–2 Sätze)\n\nc) Wofür steht „DHCP“ und welche Aufgabe hat ein DHCP-Server im Netzwerk?",
+      "model": "Private IP-Adressen (z. B. 192.168.x.x, 10.x.x.x, 172.16–31.x.x) gelten nur im lokalen Netz und sind nicht direkt aus dem Internet erreichbar; öffentliche IP-Adressen sind weltweit eindeutig und direkt erreichbar. DHCP = Dynamic Host Configuration Protocol. Ein DHCP-Server weist Geräten im Netz automatisch IP-Adresse, Subnetzmaske, Gateway und DNS-Server zu."
+    },
+    {
+      "teil": "B",
+      "code": "B4",
+      "type": "single",
+      "title": "Aufgabe 9 · Netzwerkprotokolle",
+      "q": "Welche Aussage über Netzwerkprotokolle ist korrekt?",
+      "options": [
+        "DNS löst Domainnamen (z. B. www.beispiel.de) in IP-Adressen auf.",
+        "DHCP ist für die verschlüsselte Übertragung von Dateien zuständig.",
+        "HTTP überträgt Daten immer verschlüsselt.",
+        "FTP steht für „Fast Transfer Protocol“ und ist für schnelle Downloads optimiert."
+      ],
+      "correct": 0,
+      "expl": "DNS übersetzt Domainnamen in IP-Adressen. DHCP verteilt IP-Konfigurationen, HTTP ist unverschlüsselt (HTTPS verschlüsselt), FTP = File Transfer Protocol."
+    },
+    {
+      "teil": "B",
+      "code": "B5",
+      "type": "fill",
+      "title": "Aufgabe 10 · Netzwerkgeräte (Lückentext)",
+      "q": "Fülle die Lücken mit den passenden Begriffen aus dem Wortkasten.",
+      "bank": [
+        "Switch",
+        "Router",
+        "Hub",
+        "Firewall",
+        "Access Point",
+        "Repeater"
+      ],
+      "parts": [
+        "Ein ",
+        " verbindet mehrere Netzwerke miteinander und leitet Datenpakete anhand von IP-Adressen weiter. Ein ",
+        " verbindet Geräte innerhalb eines lokalen Netzwerks (LAN) und leitet Pakete gezielt an den richtigen Port. Eine ",
+        " schützt das Netzwerk vor unerwünschten Zugriffen aus dem Internet. Ein ",
+        " ermöglicht drahtlosen Geräten den Zugang über WLAN."
+      ],
+      "blanks": [
+        "Router",
+        "Switch",
+        "Firewall",
+        "Access Point"
+      ],
+      "expl": "Router verbindet Netze, Switch verteilt gezielt im LAN, Firewall schützt vor Zugriffen, Access Point stellt WLAN bereit."
+    },
+    {
+      "teil": "B",
+      "code": "B6",
+      "type": "single",
+      "title": "Aufgabe 11 · Standardport HTTPS  (Ergänzung)",
+      "q": "Welcher Port wird standardmäßig für HTTPS verwendet?",
+      "options": [
+        "21",
+        "80",
+        "443",
+        "3389"
+      ],
+      "correct": 2,
+      "expl": "HTTPS nutzt standardmäßig Port 443, HTTP den Port 80. (21 = FTP, 3389 = RDP.)"
+    },
+    {
+      "teil": "C",
+      "code": "C1",
+      "type": "multi",
+      "title": "Aufgabe 12 · Aufgaben eines Betriebssystems",
+      "q": "Welche der folgenden Aufgaben übernimmt ein Betriebssystem? (mehrere richtig – nur vollständig ohne Fehler zählt)",
+      "options": [
+        "Verwaltung von Prozessen und Arbeitsspeicher",
+        "Bereitstellung einer Benutzeroberfläche (GUI oder CLI)",
+        "Direkte Verarbeitung von Buchhaltungsdaten",
+        "Steuerung von Ein- und Ausgabegeräten (Treiberverwaltung)",
+        "Verwaltung des Dateisystems"
+      ],
+      "correct": [
+        0,
+        1,
+        3,
+        4
+      ],
+      "expl": "Ein OS verwaltet Prozesse, Speicher, Geräte/Treiber und Dateisystem und stellt eine Oberfläche bereit. Die Verarbeitung von Buchhaltungsdaten ist Aufgabe einer Anwendung, nicht des OS."
+    },
+    {
+      "teil": "C",
+      "code": "C2",
+      "type": "text",
+      "title": "Aufgabe 13 · Dateisysteme & Pfade",
+      "q": "Beantworte kurz:",
+      "prompt": "a) Nenne zwei Unterschiede zwischen NTFS (Windows) und ext4 (Linux).\n\nb) Was versteht man unter einem absoluten Pfad? Gib je ein Beispiel für Windows und Linux.",
+      "model": "NTFS vs ext4: u. a. anderes Rechte-/Berechtigungsmodell (NTFS-ACLs vs. POSIX-Rechte), unterschiedliche Journaling-Umsetzung, Groß-/Kleinschreibung (ext4 case-sensitive, NTFS meist case-insensitive), native Nutzung im jeweiligen Betriebssystem. Absoluter Pfad = vollständiger Pfad ab der Wurzel. Beispiel Windows: C:\\Users\\Max\\datei.txt · Beispiel Linux: /home/max/datei.txt"
+    },
+    {
+      "teil": "C",
+      "code": "C3",
+      "type": "match",
+      "title": "Aufgabe 14 · Kommandozeile (CLI)",
+      "q": "Ordne jedem Befehl die richtige Beschreibung zu.",
+      "descs": [
+        "Zeigt den Inhalt eines Verzeichnisses an.",
+        "Erstellt ein neues Verzeichnis.",
+        "Zeigt die Netzwerkkonfiguration des Systems an.",
+        "Wechselt das aktuelle Verzeichnis.",
+        "Testet die Erreichbarkeit eines Netzwerkgeräts."
+      ],
+      "terms": [
+        {
+          "t": "ipconfig / ifconfig",
+          "c": 3
+        },
+        {
+          "t": "ping",
+          "c": 5
+        },
+        {
+          "t": "dir / ls",
+          "c": 1
+        },
+        {
+          "t": "cd",
+          "c": 4
+        },
+        {
+          "t": "mkdir",
+          "c": 2
+        }
+      ],
+      "expl": "ipconfig/ifconfig zeigt Netzwerkkonfig (3), ping testet Erreichbarkeit (5), dir/ls listet Verzeichnis (1), cd wechselt (4), mkdir erstellt (2)."
+    },
+    {
+      "teil": "C",
+      "code": "C4",
+      "type": "text",
+      "title": "Aufgabe 15 · Open Source vs. proprietär",
+      "q": "Erkläre in eigenen Worten:",
+      "prompt": "Was ist der Unterschied zwischen Open-Source-Software und proprietärer Software? Nenne jeweils ein Beispiel.",
+      "model": "Open-Source-Software: Quellcode offen einsehbar, veränderbar und weiterverbreitbar, meist kostenlos (z. B. Linux, LibreOffice, Firefox). Proprietäre Software: Quellcode geschlossen, Nutzung durch Lizenz geregelt, oft kostenpflichtig (z. B. Microsoft Windows, Adobe Photoshop)."
+    },
+    {
+      "teil": "C",
+      "code": "C5",
+      "type": "single",
+      "title": "Aufgabe 16 · Aktuelles Verzeichnis  (Ergänzung)",
+      "q": "Welcher Linux-Befehl zeigt das aktuelle Arbeitsverzeichnis an?",
+      "options": [
+        "cd",
+        "pwd",
+        "ls",
+        "dir"
+      ],
+      "correct": 1,
+      "expl": "pwd = „print working directory“ zeigt den vollständigen Pfad des aktuellen Verzeichnisses."
+    },
+    {
+      "teil": "D",
+      "code": "D1",
+      "type": "numeric",
+      "title": "Aufgabe 17 · Boolesche Algebra",
+      "q": "Gegeben: A = 1, B = 0, C = 1. Berechne (1 = wahr, 0 = falsch).",
+      "inputs": [
+        {
+          "label": "a) A AND B",
+          "accept": [
+            "0"
+          ],
+          "ph": "0 oder 1"
+        },
+        {
+          "label": "b) A OR B",
+          "accept": [
+            "1"
+          ],
+          "ph": "0 oder 1"
+        },
+        {
+          "label": "c) NOT C",
+          "accept": [
+            "0"
+          ],
+          "ph": "0 oder 1"
+        },
+        {
+          "label": "d) ⭐ Bonus (zählt nicht): (A AND C) OR (NOT B)",
+          "accept": [
+            "1"
+          ],
+          "ph": "0 oder 1",
+          "bonus": true
+        }
+      ],
+      "expl": "A AND B = 0, A OR B = 1, NOT C = 0. Bonus: (1 AND 1) OR (NOT 0) = 1 OR 1 = 1."
+    },
+    {
+      "teil": "D",
+      "code": "D2",
+      "type": "text",
+      "title": "Aufgabe 18 · Algorithmus (gerade/ungerade)",
+      "q": "Ein Programm soll prüfen, ob eine Zahl gerade oder ungerade ist.",
+      "prompt": "a) Beschreibe den Algorithmus in Pseudocode (3–5 Zeilen).\n\nb) Welche mathematische Operation nutzt du, um zu prüfen, ob eine Zahl gerade ist? Erkläre kurz.",
+      "model": "Pseudocode:\nEINGABE zahl\nWENN (zahl MOD 2 = 0) DANN\n    AUSGABE \"Gerade\"\nSONST\n    AUSGABE \"Ungerade\"\nGeprüft wird mit der Modulo-Operation (Rest der Division durch 2): Rest 0 → gerade, Rest 1 → ungerade."
+    },
+    {
+      "teil": "D",
+      "code": "D3",
+      "type": "numeric",
+      "title": "Aufgabe 19 · Datenmengen & Geschwindigkeit",
+      "q": "Eine Verbindung hat 100 Mbit/s Download (Hinweis: 1 Byte = 8 Bit).",
+      "inputs": [
+        {
+          "label": "a) Wie lange dauert der Download einer 500-MB-Datei? (in Sekunden)",
+          "accept": [
+            "40"
+          ],
+          "ph": "Sekunden"
+        },
+        {
+          "label": "b) Wie viele MB können in 1 Minute geladen werden?",
+          "accept": [
+            "750"
+          ],
+          "ph": "MB"
+        }
+      ],
+      "expl": "500 MB = 4000 Mbit; ÷100 Mbit/s = 40 s. 100 Mbit/s · 60 s = 6000 Mbit = 6000 ÷ 8 = 750 MB."
+    },
+    {
+      "teil": "D",
+      "code": "D4",
+      "type": "single",
+      "title": "Aufgabe 20 · Muster erkennen",
+      "q": "Welche Zahl kommt als nächstes?  2 – 4 – 8 – 16 – 32 – ?",
+      "options": [
+        "48",
+        "64",
+        "56",
+        "40"
+      ],
+      "correct": 1,
+      "expl": "Jede Zahl wird verdoppelt (×2): 32 · 2 = 64."
+    },
+    {
+      "teil": "E",
+      "code": "E1",
+      "type": "single",
+      "title": "Aufgabe 21 · Berufsbild FISI",
+      "q": "Welche Aussage beschreibt den Beruf Fachinformatiker/in für Systemintegration am besten?",
+      "options": [
+        "Entwicklung von Softwareanwendungen und Programmierung von Apps.",
+        "Planung, Installation, Konfiguration und Wartung von IT-Systemen und Netzwerken.",
+        "Gestaltung von Benutzeroberflächen und Webdesign.",
+        "Verwaltung von Buchhaltungssoftware und kaufmännischen Prozessen."
+      ],
+      "correct": 1,
+      "expl": "FISI planen, installieren, konfigurieren und warten IT-Systeme und Netzwerke. Programmierung ist Schwerpunkt der Anwendungsentwicklung."
+    },
+    {
+      "teil": "E",
+      "code": "E2",
+      "type": "text",
+      "title": "Aufgabe 22 · Fehlerszenario Netzwerk",
+      "q": "Szenario: Eine Mitarbeiterin kann seit heute keine Webseiten aufrufen und keine E-Mails senden. Ihre Kolleginnen im selben Büro haben kein Problem.",
+      "prompt": "a) Nenne drei mögliche Ursachen.\n\nb) Welchen ersten Diagnoseschritt führst du durch – und was möchtest du damit herausfinden?\n\nc) Welchen CLI-Befehl nutzt du zur Prüfung der Netzwerkverbindung, und was zeigt er?",
+      "model": "Mögliche Ursachen: fehlerhafte/fehlende IP-Konfiguration (z. B. DHCP-Lease fehlgeschlagen), defektes Netzwerkkabel oder Switch-Port, DNS-Problem, falsche Proxy-/Firewall-Einstellung nur an ihrem Rechner. Erster Diagnoseschritt: IP-Konfiguration und Erreichbarkeit prüfen (z. B. ipconfig, dann ping zum Gateway), um festzustellen, ob überhaupt eine Verbindung ins Netz besteht. CLI-Befehl: ipconfig (Windows) bzw. ip a / ifconfig (Linux) zeigt die IP-Konfiguration; ping prüft die Erreichbarkeit eines Ziels."
+    },
+    {
+      "teil": "E",
+      "code": "E3",
+      "type": "text",
+      "title": "Aufgabe 23 · IT-Sicherheit",
+      "q": "IT-Sicherheit im Unternehmen:",
+      "prompt": "a) Was versteht man unter einem „Backup“ und warum ist es wichtig?\n\nb) Nenne zwei Maßnahmen, um IT-Systeme vor unbefugtem Zugriff zu schützen.",
+      "model": "Ein Backup ist eine Sicherungskopie von Daten, um sie bei Verlust, Hardware-Defekt, Ransomware oder Fehlbedienung wiederherstellen zu können. Schutzmaßnahmen (zwei genügen): starke Passwörter/Mehr-Faktor-Authentifizierung, Firewall, regelmäßige Updates/Patches, Zugriffsrechte nach Bedarf (Least Privilege), Virenschutz oder Netzwerksegmentierung."
+    },
+    {
+      "teil": "E",
+      "code": "E4",
+      "type": "text",
+      "title": "Aufgabe 24 · Persönliche Motivation",
+      "q": "Kein richtig oder falsch – hier geht es um dich.",
+      "prompt": "Warum möchtest du Fachinformatiker/in für Systemintegration werden? Beschreibe in 3–5 Sätzen, was dich am Beruf interessiert und welche Fähigkeiten oder Erfahrungen du mitbringst.",
+      "noModel": true,
+      "model": "Persönliche Antwort – wird im Feedbackgespräch besprochen."
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "platform": {
+    "title": "Eignungstest-Plattform",
+    "subtitle": "IT-Ausbildung · Systemintegration",
+    "intro": "Wähle einen Test aus. Die Durchführung startet der Prüfer nach kurzer Anmeldung und Eingabe der Bewerberdaten."
+  },
+  "auth": {
+    "note": "SHA-256-Hash des Prüfer-Passcodes. Standard-Passcode: 'pruefer'. Zum Ändern neuen Hash erzeugen (siehe README). Hinweis: rein clientseitig, kein echter Zugriffsschutz.",
+    "sha256": "92c705f81bc5c2c697377e4dd94b42ae06a753996102ba5c1ca337770d2ac81f"
+  },
+  "openlearn": {
+    "note": "Basis-URL für spätere Verlinkung falsch beantworteter Fragen zu OpenLearn-Lerneinheiten. Wird verwendet, wenn eine Frage ein 'learn'-Feld ohne vollständige URL hat.",
+    "baseUrl": ""
+  }
+}

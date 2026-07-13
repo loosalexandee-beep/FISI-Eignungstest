@@ -1,0 +1,51 @@
+{
+  "default": "fisi",
+  "tests": [
+    {
+      "id": "fisi",
+      "file": "fisi.json",
+      "available": true,
+      "title": "FISI-Eignungstest",
+      "subtitle": "Fachinformatiker/in für Systemintegration",
+      "description": "Grundlagen, Netzwerk, Betriebssysteme, Logik und Beruf – 24 Aufgaben.",
+      "icon": "FI",
+      "accent": "#7C6BFF"
+    },
+    {
+      "id": "linux",
+      "available": false,
+      "title": "Linux",
+      "subtitle": "Grundlagen & Kommandozeile",
+      "description": "In Vorbereitung.",
+      "icon": "LX",
+      "accent": "#22B8CF"
+    },
+    {
+      "id": "windows",
+      "available": false,
+      "title": "Windows",
+      "subtitle": "Client & Server",
+      "description": "In Vorbereitung.",
+      "icon": "WI",
+      "accent": "#4C8DFF"
+    },
+    {
+      "id": "netzwerke",
+      "available": false,
+      "title": "Netzwerke",
+      "subtitle": "TCP/IP, Routing & Dienste",
+      "description": "In Vorbereitung.",
+      "icon": "NW",
+      "accent": "#51CF66"
+    },
+    {
+      "id": "hardware",
+      "available": false,
+      "title": "Hardware",
+      "subtitle": "Komponenten & Aufbau",
+      "description": "In Vorbereitung.",
+      "icon": "HW",
+      "accent": "#FF922B"
+    }
+  ]
+}

@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="dark">
+<meta name="description" content="Eignungstest-Plattform für IT-Ausbildungsberufe – Tests aus JSON, Prüferbereich, Bewerberdaten und Ergebnisbericht.">
+<title>Eignungstest-Plattform</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%237C6BFF'/%3E%3Ctext x='16' y='22' font-family='monospace' font-size='15' font-weight='700' fill='white' text-anchor='middle'%3EET%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<div class="app">
+
+  <!-- ===== ÜBERSICHT ===== -->
+  <section id="s-overview" class="screen active">
+    <div class="card">
+      <div class="kicker">Plattform</div>
+      <h1 class="pf-title" id="pf-title"></h1>
+      <p class="pf-subtitle" id="pf-subtitle"></p>
+      <p class="lede" id="pf-intro"></p>
+      <div class="auth-status" id="auth-status"></div>
+      <div class="tiles" id="tiles"></div>
+      <p class="foot">Neue Tests entstehen durch eine JSON-Datei in <code>data/</code> und einen Eintrag im Manifest.</p>
+    </div>
+  </section>
+
+  <!-- ===== PRÜFER-LOGIN ===== -->
+  <section id="s-login" class="screen">
+    <div class="card auth-card">
+      <div class="kicker">Prüfer-Anmeldung</div>
+      <h1 class="pf-title small">Anmelden</h1>
+      <p class="lede">Zum Starten eines Tests bitte den Prüfer-Passcode eingeben.</p>
+      <div class="form-grid">
+        <label class="fl">Passcode
+          <input type="password" id="login-pass" class="tf" autocomplete="off" placeholder="••••••••">
+        </label>
+      </div>
+      <p class="err" id="login-error"></p>
+      <div class="row-btns">
+        <button class="btn" id="btn-login">Anmelden</button>
+        <button class="btn btn-ghost" id="btn-login-back">Zurück</button>
+      </div>
+      <p class="note">Hinweis: Dies ist ein einfacher Zugangsriegel im Browser – kein echter Zugriffsschutz.</p>
+    </div>
+  </section>
+
+  <!-- ===== BEWERBERDATEN ===== -->
+  <section id="s-candidate" class="screen">
+    <div class="card">
+      <div class="kicker">Bewerberdaten</div>
+      <h1 class="pf-title small" id="cand-test-title"></h1>
+      <p class="lede" id="cand-meta"></p>
+      <div class="form-grid two">
+        <label class="fl">Vorname<input type="text" id="cand-vorname" class="tf" autocomplete="off"></label>
+        <label class="fl">Nachname<input type="text" id="cand-nachname" class="tf" autocomplete="off"></label>
+        <label class="fl">Datum<input type="date" id="cand-datum" class="tf"></label>
+        <label class="fl">Stelle / Ausbildungsberuf<input type="text" id="cand-stelle" class="tf" autocomplete="off" placeholder="z. B. FISI"></label>
+      </div>
+      <p class="err" id="cand-error"></p>
+      <div class="row-btns">
+        <button class="btn" id="btn-cand-start">Test starten</button>
+        <button class="btn btn-ghost" id="btn-cand-back">Zurück</button>
+      </div>
+      <p class="note">Diese Angaben erscheinen später automatisch im Ergebnisbericht.</p>
+    </div>
+  </section>
+
+  <!-- ===== TEST ===== -->
+  <section id="s-quiz" class="screen">
+    <div class="qhead">
+      <div class="segbar" id="segbar"></div>
+      <div class="qmeta">
+        <span class="chip" id="q-code">A1</span>
+        <span class="chip-type" id="q-type"></span>
+        <span class="chip-level" id="q-level" style="display:none"></span>
+        <span class="pos" id="q-pos" style="margin-left:auto"></span>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="kicker" id="q-teil"></div>
+      <div class="qtitle" id="q-title"></div>
+      <div id="q-body"></div>
+    </div>
+
+    <div class="qnav">
+      <button class="btn btn-ghost" id="btn-back">Zurück</button>
+      <button class="btn" id="btn-next" disabled>Weiter</button>
+    </div>
+  </section>
+
+  <!-- ===== BERICHT ===== -->
+  <section id="s-result" class="screen">
+    <div class="card">
+      <div class="report-meta" id="report-meta"></div>
+
+      <div class="result-top">
+        <div class="ring" id="r-ring"><div class="rin"><div class="rp" id="r-pct">0%</div><div class="rl">OBJEKTIV</div></div></div>
+        <div class="result-sum">
+          <div class="big" id="r-big">0 / 0 Punkte</div>
+          <div class="rnote" id="r-note"></div>
+          <span class="pill" id="r-open">offene Aufgaben</span>
+        </div>
+      </div>
+
+      <p class="verdict" id="r-verdict"></p>
+
+      <div class="breakdown" id="r-breakdown"></div>
+
+      <div class="overview-block">
+        <div class="ov-head">
+          <span class="kicker">Aufgabenüberblick</span>
+          <span class="ov-legend"><i class="lg full"></i>voll<i class="lg part"></i>teilweise<i class="lg none"></i>falsch<i class="lg open"></i>offen<span class="ov-hint" style="margin-left:8px;color:var(--ink-faint)">· tippen zum Springen</span></span>
+        </div>
+        <div class="qgrid" id="r-qgrid"></div>
+      </div>
+
+      <div class="focus" id="r-focus"></div>
+
+      <div class="divider"></div>
+
+      <div class="review-head">
+        <h2>Lösungen &amp; Musterlösungen</h2>
+        <div class="rh-controls">
+          <button class="toggle" id="btn-filter">nur offene &amp; falsche</button>
+          <button class="toggle" id="btn-toggle">alle einklappen</button>
+        </div>
+      </div>
+      <div id="r-review"></div>
+
+      <div class="result-nav">
+        <button class="btn" id="btn-print">Bericht drucken / PDF</button>
+        <button class="btn btn-ghost" id="btn-overview">Zur Übersicht</button>
+      </div>
+      <p class="foot">Eignungstest-Plattform · Orientierung, kein Prüfungsersatz</p>
+    </div>
+  </section>
+
+</div>
+
+<script src="js/util.js"></script>
+<script src="js/questionTypes.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
